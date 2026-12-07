@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Notes">
+<title>Calculatrice de notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="calculator" aria-label="Calculatrice de notes">
+  <header><div><h1>Notes</h1><p>Correction des copies</p></div><span id="offline" class="offline" role="status">Calcul local</span></header>
+  <section class="display" aria-label="Résultat">
+    <div class="display-label">TOTAL DES POINTS</div>
+    <div id="expression" class="expression" aria-live="polite">Choisissez une valeur à ajouter</div>
+    <output id="total" class="total" aria-live="polite" aria-atomic="true">0</output>
+  </section>
+  <section class="keypad" aria-label="Touches de la calculatrice">
+    <button class="utility wide" data-action="clear" aria-label="Tout effacer">AC</button>
+    <button class="utility wide" data-action="back" aria-label="Supprimer le dernier chiffre"><svg aria-hidden="true" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H12L2 12z"/><path d="m17 8 8 8m0-8-8 8"/></svg></button>
+    <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button><button class="grade" data-grade="0.25">0,25</button>
+    <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button><button class="grade" data-grade="0.5">0,5</button>
+    <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button><button class="grade" data-grade="0.75">0,75</button>
+    <button class="zero wide" data-digit="0">0</button><button data-action="decimal" aria-label="Virgule">,</button><button class="operator minus" data-op="-" aria-pressed="false">−</button>
+    <button class="operator primary wide equals" data-action="equals" aria-label="Égal"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M10 17h28M10 31h28"/></svg></button>
+    <button class="operator primary wide addition" data-op="+" aria-label="Addition" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M9 24h30M24 9v30"/></svg></button>
+  </section>
+  <p class="hint">3 puis 0,5 ajoute 1,5 au total. Pour une opération classique, utilisez + ou − puis =. Sans opérateur, = ajoute le nombre saisi au total.</p>
+  <details class="history"><summary>Historique <span id="history-count">0 ajout</span></summary><ol id="history-list" aria-label="Ajouts de points"></ol><p id="empty-history">Aucun point ajouté.</p></details>
+  <noscript>Activez JavaScript pour utiliser cette calculatrice.</noscript>
+</main>
+</body>
+</html>
