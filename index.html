@@ -11,15 +11,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="app.js?v=9" defer></script>
 </head>
 <body>
 <main class="calculator" aria-label="Calculatrice de notes">
-  <header><div><h1>Notes</h1><p>Correction des copies</p></div><span id="offline" class="offline" role="status">Calcul local</span></header>
-  <section class="display" aria-label="Résultat">
-    <div class="display-label">TOTAL DES POINTS</div>
-    <div id="expression" class="expression" aria-live="polite">Choisissez une valeur à ajouter</div>
+  <section class="display" aria-label="Expression ou résultat">
+    <button type="button" class="history-trigger" id="history-open" aria-label="Historique des calculs" aria-haspopup="dialog" title="Historique">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.5 6.2M3 5v7h7"/><path d="M12 7v5l3.5 2"/></svg>
+    </button>
     <output id="total" class="total" aria-live="polite" aria-atomic="true">0</output>
   </section>
   <section class="keypad" aria-label="Touches de la calculatrice">
@@ -32,8 +32,11 @@
     <button class="operator primary wide equals" data-action="equals" aria-label="Égal"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M10 17h28M10 31h28"/></svg></button>
     <button class="operator primary wide addition" data-op="+" aria-label="Addition" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M9 24h30M24 9v30"/></svg></button>
   </section>
-  <p class="hint">3 puis 0,5 ajoute 1,5 au total. Pour une opération classique, utilisez + ou − puis =. Sans opérateur, = ajoute le nombre saisi au total.</p>
-  <details class="history"><summary>Historique <span id="history-count">0 ajout</span></summary><ol id="history-list" aria-label="Ajouts de points"></ol><p id="empty-history">Aucun point ajouté.</p></details>
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="history-title">
+    <header class="history-header"><h2 id="history-title">Historique</h2><button id="history-close" type="button" class="history-close" aria-label="Fermer l’historique" autofocus>✕</button></header>
+    <div id="history-list" class="history-list"></div>
+    <footer class="history-footer"><button type="button" id="history-clear">Effacer l’historique</button></footer>
+  </dialog>
   <noscript>Activez JavaScript pour utiliser cette calculatrice.</noscript>
 </main>
 </body>
